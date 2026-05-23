@@ -1,0 +1,112 @@
+using Godot;
+using System;
+
+public partial class EnemySkel : CharacterBody2D
+{
+    [Export] Player player;
+    [Export] private TileMapLayer actualmap;
+    [Export] private AttackControl attackControl;
+    private AStarGrid2D astarGrid = new AStarGrid2D();
+
+    private Global global;
+
+    public override void _Ready()
+    {
+        global = GetNode<Global>("/root/Global");
+        
+        if (attackControl == null)
+            attackControl = GetNode<AttackControl>("../Player/AttackControl");
+        
+        player.TurnChanged += MoveandDoSomething;
+        attackControl.Attack += ifAttacked;
+        astarGrid.Region = actualmap.GetUsedRect();
+        astarGrid.CellSize = actualmap.TileSet.TileSize;
+        astarGrid.Update();
+        BakeTileMapWalls(astarGrid, actualmap);
+    }
+
+    private void MoveandDoSomething()
+    {
+        if (!GodotObject.IsInstanceValid(this)) return;
+
+        Vector2I playerTilePos = actualmap.LocalToMap(player.GlobalPosition);
+        Vector2I enemyTilePos = actualmap.LocalToMap(GlobalPosition);
+       int distance = Mathf.Max(
+            Mathf.Abs(playerTilePos.X - enemyTilePos.X), 
+            Mathf.Abs(playerTilePos.Y - enemyTilePos.Y)
+        );
+        if(distance > 7)
+        {
+            return;
+        }
+         
+        // 1. Use Godot's specific Array type holding Vector2I
+        Godot.Collections.Array<Vector2I> paths = astarGrid.GetIdPath(enemyTilePos, playerTilePos);
+
+        // 2. ALWAYS check if a valid next step exists before grabbing index [1]!
+        // If you are already at the target, or the path is blocked, paths[1] will crash the game.
+        if (paths.Count > 2) 
+        {
+            // FIXED: Added MapToLocal so grid numbers turn into pixel offsets properly
+            Vector2 localPos = actualmap.MapToLocal(paths[1]);
+            GlobalPosition = actualmap.ToGlobal(localPos);
+
+        }
+        else if (paths.Count <= 2)
+        {
+            // FIXED: Added MapToLocal here as well
+            Vector2 localPos = actualmap.MapToLocal(paths[0]);
+            GlobalPosition = actualmap.ToGlobal(localPos);
+             global.playerHP -= 20;
+            player.hp -= 20; //I think I can put some attack anime in here but let's do later
+            player.EmitSignal(Player.SignalName.SomethingChanged, $"{Global.Playershp}");
+        }
+        
+    }
+
+    private void ifAttacked(int power, Vector2 playerPos)
+    {
+        if (!GodotObject.IsInstanceValid(this)) return;
+
+        Vector2I playerTilePos = actualmap.LocalToMap(playerPos);
+        Vector2I enemyTilePos = actualmap.LocalToMap(GlobalPosition);
+
+        int distance = Mathf.Max(
+            Mathf.Abs(playerTilePos.X - enemyTilePos.X), 
+            Mathf.Abs(playerTilePos.Y - enemyTilePos.Y)
+        );
+
+        if (distance <= global.playerattackDistance)
+        {        
+            if (player != null)
+                player.TurnChanged -= MoveandDoSomething;
+            if (attackControl != null)
+                attackControl.Attack -= ifAttacked;
+
+            QueueFree(); 
+        }
+    }
+
+    private void BakeTileMapWalls(AStarGrid2D astarGrid, TileMapLayer actualtilegrid)
+{
+    if (actualtilegrid == null || astarGrid == null) return;
+
+    // 1. Loop through every single tile that has been drawn on your map
+    foreach (Vector2I cell in actualtilegrid.GetUsedCells())
+    {
+        TileData tileData = actualtilegrid.GetCellTileData(cell);
+        
+        if (tileData != null)
+        {
+            // 2. Grab the custom data using your Global.iswall variable
+            Variant wallData = tileData.GetCustomData(Global.iswall);
+            
+            // 3. If it's a wall, set it as solid in the A* grid
+            if (wallData.VariantType == Variant.Type.Bool && wallData.AsBool() == true)
+            {
+                astarGrid.SetPointSolid(cell, true);
+            }
+        }
+    }
+}
+}

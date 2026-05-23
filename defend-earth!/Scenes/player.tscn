@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://ctw8okuiqas"]
+
+[ext_resource type="Script" uid="uid://k1u3dqpvup5m" path="res://Scripts/Player.cs" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://bf6pjx3phnud8" path="res://assets/warrior-sprite.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://b2nmx2ufo3o6n" path="res://Scripts/DarknessControl.cs" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://q2xjrf6x8375" path="res://Scripts/PlayerInfoChanger.cs" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://dopulcpd22yfd" path="res://Scenes/AttackControl.cs" id="5_fkybt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 510, 123, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 680, 123, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 850, 123, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(868, 850, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(248, 510, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(372, 510, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(620, 680, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(744, 510, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(496, 510, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(372, 510, 124, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(620, 510, 124, 170)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkybt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": false,
+"name": &"punchAttack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}],
+"loop": true,
+"name": &"sword",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu2lt")
+}],
+"loop": true,
+"name": &"swordAttack",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
+size = Vector2(93, 140)
+
+[node name="Player" type="CharacterBody2D" unique_id=274412920]
+script = ExtResource("1_cvnsp")
+
+[node name="anime" type="AnimatedSprite2D" parent="." unique_id=1258584905]
+sprite_frames = SubResource("SpriteFrames_fkybt")
+animation = &"swordAttack"
+autoplay = "default"
+frame_progress = 0.17482874
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1869827258]
+position = Vector2(15.5, 7)
+shape = SubResource("RectangleShape2D_x3wgy")
+
+[node name="DarknessControl" type="Node2D" parent="." unique_id=1524640385]
+script = ExtResource("3_6t5aa")
+
+[node name="InfoChanger" type="Node2D" parent="." unique_id=1340331282]
+script = ExtResource("4_vgqql")
+
+[node name="AttackControl" type="Node2D" parent="." unique_id=657955889]
+script = ExtResource("5_fkybt")

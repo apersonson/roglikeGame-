@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bk8rjtkbb6mce"]
+
+[ext_resource type="Script" uid="uid://db5n0xfvvj82e" path="res://Scripts/EasyStartButton.cs" id="1_n8kcp"]
+
+[node name="startmenu" type="Node2D" unique_id=1164055550]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1844855172]
+offset_left = -349.0
+offset_top = -334.0
+offset_right = 337.0
+offset_bottom = 337.0
+color = Color(0, 0, 0, 1)
+
+[node name="Button" type="Button" parent="." unique_id=1502472566]
+offset_left = -160.0
+offset_top = -3.0
+offset_right = 173.0
+offset_bottom = 71.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0.27387273, 0.27387273, 0.27387273, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(0.89059, 0.89059, 0.8905901, 1)
+theme_override_font_sizes/font_size = 45
+text = "Play"
+script = ExtResource("1_n8kcp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2000868008]
