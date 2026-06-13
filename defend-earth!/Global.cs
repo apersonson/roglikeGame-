@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class Global : Node
 {
@@ -11,6 +12,7 @@ public partial class Global : Node
 	public const string sword = "sword";
 	public const string power = "power";
 	public const string isgotoanother = "isgotoanother";
+    public const string candle = "candle";
 	//the gray tile coodination for darktilegrid
 	public static Vector2I gray = new Vector2I(28, 1);//
 	public static Vector2I black = new Vector2I(9, 1);//
@@ -19,6 +21,7 @@ public partial class Global : Node
 	public int playerSight;
 	public string playerAnime = "default";
     public int playerattackDistance = 1;
+    public List<string> infoOfitems = new List<string>();
     public int turn = 0;
     public override void _Ready()
     {

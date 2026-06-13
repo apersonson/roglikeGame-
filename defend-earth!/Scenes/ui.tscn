@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://dqq261a3sjxfx"]
 
 [ext_resource type="Script" uid="uid://bjan3rnm6q3c4" path="res://Scripts/Ui.cs" id="1_jxero"]
+[ext_resource type="Texture2D" uid="uid://dt8tbjyiiqu06" path="res://assets/InventorySlotsSet.png" id="2_nf4gj"]
+[ext_resource type="Texture2D" uid="uid://csqwkhuv1ui8n" path="res://assets/Sheet.png" id="3_2246s"]
+[ext_resource type="Script" uid="uid://0u56pgqsq04b" path="res://Scripts/Inventory.cs" id="3_q7pk6"]
+[ext_resource type="Script" uid="uid://dwpu86oqdhle2" path="res://Scenes/ButtonCell.cs" id="5_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dv3ov108n40l7" path="res://icon.svg" id="6_smcll"]
+[ext_resource type="Script" uid="uid://8cf6stu1yp22" path="res://Scripts/InventoryONOFFButton.cs" id="7_smcll"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7pk6"]
+atlas = ExtResource("2_nf4gj")
+region = Rect2(28, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m78vo"]
+atlas = ExtResource("3_2246s")
+region = Rect2(0, 0, 16, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf4gj"]
+atlas = ExtResource("2_nf4gj")
+region = Rect2(34, 5, 13, 14)
 
 [node name="UI" type="Control" unique_id=240968129]
 layout_mode = 3
@@ -9,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.9963267, 0.9963267)
 script = ExtResource("1_jxero")
 
 [node name="info" type="Label" parent="." unique_id=1610522136]
@@ -18,3 +37,48 @@ offset_bottom = 83.0
 theme_override_font_sizes/font_size = 25
 text = "Player's hp:{player.hp} Player's power:{player.power}
 turn:{global.turn}"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=369323569]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 122.0
+offset_right = 557.0
+offset_bottom = 542.0
+texture = SubResource("AtlasTexture_q7pk6")
+script = ExtResource("3_q7pk6")
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect" unique_id=1139996083]
+layout_mode = 0
+offset_left = 26.999992
+offset_top = 23.000008
+offset_right = 433.0
+offset_bottom = 397.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1380627027]
+layout_mode = 0
+offset_left = 583.1421
+offset_top = 83.30601
+offset_right = 645.37067
+offset_bottom = 140.51614
+texture_normal = ExtResource("6_smcll")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_smcll")
+
+[node name="ButtonCell" type="TextureButton" parent="." unique_id=966828633]
+visible = false
+custom_minimum_size = Vector2(95, 87)
+layout_mode = 0
+offset_left = -5490.167
+offset_top = -2182.015
+offset_right = -5395.167
+offset_bottom = -2095.015
+texture_normal = SubResource("AtlasTexture_m78vo")
+texture_pressed = SubResource("AtlasTexture_nf4gj")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_m78vo")

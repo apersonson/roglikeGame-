@@ -5,8 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://csqwkhuv1ui8n" path="res://assets/Sheet.png" id="3_dmm58"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="4_l4jc2"]
 [ext_resource type="PackedScene" uid="uid://ctw8okuiqas" path="res://Scenes/player.tscn" id="5_ej8dj"]
-[ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="6_ehp0e"]
-[ext_resource type="Script" uid="uid://b5qf6d2uxjgf2" path="res://Scripts/HpBar.cs" id="7_aaoug"]
 [ext_resource type="PackedScene" uid="uid://dqq261a3sjxfx" path="res://Scenes/ui.tscn" id="8_egwa8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t3o47"]
@@ -400,14 +398,6 @@ texture = ExtResource("4_l4jc2")
 [sub_resource type="TileSet" id="TileSet_3rgo1"]
 sources/0 = SubResource("TileSetAtlasSource_wccct")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7n0ak"]
-atlas = ExtResource("4_l4jc2")
-region = Rect2(136, 16, 24, 5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_odc5t"]
-atlas = ExtResource("6_ehp0e")
-region = Rect2(114, 24, 24, 5)
-
 [node name="GameEasy" type="Node2D" unique_id=504444289]
 script = ExtResource("1_xhqos")
 
@@ -429,6 +419,7 @@ tile_map_data = PackedByteArray("AADz//X/AAAJAAEAAADo/+T/AAAJAAEAAADo/+X/AAAJAAE
 tile_set = SubResource("TileSet_3rgo1")
 
 [node name="Player" parent="." unique_id=274412920 node_paths=PackedStringArray("darktilegrid", "actualtilegrid", "Itemtilegrid") instance=ExtResource("5_ej8dj")]
+unique_name_in_owner = true
 position = Vector2(-216.99998, -204.99998)
 scale = Vector2(0.1, 0.1)
 darktilegrid = NodePath("../Layers/DarkMapLayer")
@@ -439,18 +430,9 @@ Itemtilegrid = NodePath("../Layers/ItemMapLayer")
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Player" unique_id=1481089708]
-offset_left = -89.999756
-offset_top = -120.0
-offset_right = 118.000244
-offset_bottom = -90.0
-nine_patch_stretch = true
-texture_under = SubResource("AtlasTexture_7n0ak")
-texture_progress = SubResource("AtlasTexture_odc5t")
-tint_progress = Color(0.80784315, 0, 0, 1)
-script = ExtResource("7_aaoug")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1354186530]
 
 [node name="UI" parent="CanvasLayer" unique_id=240968129 node_paths=PackedStringArray("player") instance=ExtResource("8_egwa8")]
 player = NodePath("../../Player")
+
+[editable path="CanvasLayer/UI"]

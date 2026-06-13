@@ -1,13 +1,15 @@
 using Godot;
 using System;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+
 public partial class Player : CharacterBody2D
 {
 	[Signal]
     public delegate void GotItemEventHandler(int ItemIndex);
 
 	[Signal]
-	//diff can be:power, hp ,sword and add if you need!
+	//diff can be:power, hp ,sword, candle and add if you need!
 	public delegate void SomethingChangedEventHandler(string diff);
 
 	[Signal]
@@ -20,14 +22,13 @@ public partial class Player : CharacterBody2D
 	public TileMapLayer Itemtilegrid;
 	AnimatedSprite2D MyAnime;
 	private AttackControl attackControl;
+	private Inventory inventory;
 	Vector2I PositionBeforeMove;
-	Vector2I startpos;
-
-	//custom data's name. It prevents that one typo breaks the logic. 
-	
+	Vector2I startpos;	
 	public int hp;
 	public int maxHP = 100;
 	public int power;
+
 	public GameEasyInfo info;
 	private Global global;
 
@@ -37,6 +38,7 @@ public partial class Player : CharacterBody2D
     	 global = GetNode<Global>("/root/Global");
 		MyAnime = GetNode<AnimatedSprite2D>("./anime");
 		attackControl = GetNode<AttackControl>("./AttackControl");
+		inventory = GetNode<Inventory>("../CanvasLayer/UI/TextureRect");
 		darktilegrid.Visible = true;
 		//if there a hard mode added, then check if it's null and get another parent then
 		info = GetParentOrNull<GameEasyInfo>(); 
@@ -55,9 +57,8 @@ public partial class Player : CharacterBody2D
 			power = global.playerPower;
 			MyAnime.Play(global.playerAnime);
 					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,darktilegrid.LocalToMap(GlobalPosition), true);
-
 		}
-		SomethingChanged+= Animechange;
+		inventory.SwordUse+= Animechange;
 		attackControl.Attack += Attackanime;
 	}
 	//check if there is more than one input
@@ -118,20 +119,22 @@ public partial class Player : CharacterBody2D
 			}
 			if (ItemToGoTileData != null && !wasWall)
 				{
+					if(inventory.items.Count >= 16)
+					{
+						return;
+					}
 				int ItemIndex = ItemToGoTileData.GetCustomData(Global.itemindex).AsInt32();
 				EmitSignal(SignalName.GotItem, ItemIndex);
 				Itemtilegrid.SetCell(TileToGo, -1);
 				}
 	
 	}
-	public void Animechange(string diff)
+	public void Animechange()
 	{
-		if(diff.Contains(Global.sword))
-		{
 			MyAnime.Animation = Global.sword;
 			MyAnime.Play(Global.sword);
 			global.playerAnime = Global.sword;
-		}
+		
 	}
 	private async void Attackanime(int power, Vector2 playerPos)
 	{

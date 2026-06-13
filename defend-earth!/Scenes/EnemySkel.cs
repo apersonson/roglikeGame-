@@ -9,6 +9,12 @@ public partial class EnemySkel : CharacterBody2D
     private AStarGrid2D astarGrid = new AStarGrid2D();
 
     private Global global;
+    
+    [Signal]
+    public delegate void EnemyHpChangedEventHandler();
+
+    public int enemyMaxHP = 70;
+    public int enemyHP = 70;
 
     public override void _Ready()
     {
@@ -77,13 +83,13 @@ public partial class EnemySkel : CharacterBody2D
         );
 
         if (distance <= global.playerattackDistance)
-        {        
-            if (player != null)
-                player.TurnChanged -= MoveandDoSomething;
-            if (attackControl != null)
-                attackControl.Attack -= ifAttacked;
-
-            QueueFree(); 
+        {
+            enemyHP -= power;
+             if(enemyHP <= 0)
+            {
+                die();
+            }      
+           EmitSignal(SignalName.EnemyHpChanged);
         }
     }
 
@@ -109,4 +115,13 @@ public partial class EnemySkel : CharacterBody2D
         }
     }
 }
+private void die()
+    {
+       if (player != null)
+                player.TurnChanged -= MoveandDoSomething;
+                if (attackControl != null)
+                attackControl.Attack -= ifAttacked;
+
+                QueueFree(); 
+    }
 }

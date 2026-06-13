@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://b2nmx2ufo3o6n" path="res://Scripts/DarknessControl.cs" id="3_6t5aa"]
 [ext_resource type="Script" uid="uid://q2xjrf6x8375" path="res://Scripts/PlayerInfoChanger.cs" id="4_vgqql"]
 [ext_resource type="Script" uid="uid://dopulcpd22yfd" path="res://Scenes/AttackControl.cs" id="5_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="6_3smsa"]
+[ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="7_8erm5"]
+[ext_resource type="Script" uid="uid://b5qf6d2uxjgf2" path="res://Scripts/HpBar.cs" id="8_8erm5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -109,6 +112,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
 size = Vector2(93, 140)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
+atlas = ExtResource("6_3smsa")
+region = Rect2(136, 15, 24, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
+atlas = ExtResource("7_8erm5")
+region = Rect2(74, 20, 24, 5)
+
 [node name="Player" type="CharacterBody2D" unique_id=274412920]
 script = ExtResource("1_cvnsp")
 
@@ -130,3 +141,14 @@ script = ExtResource("4_vgqql")
 
 [node name="AttackControl" type="Node2D" parent="." unique_id=657955889]
 script = ExtResource("5_fkybt")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=127289159]
+z_index = 1
+offset_left = -97.0
+offset_top = -113.0
+offset_right = 105.0
+offset_bottom = -86.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_ukyrk")
+texture_progress = SubResource("AtlasTexture_7dp3o")
+script = ExtResource("8_8erm5")

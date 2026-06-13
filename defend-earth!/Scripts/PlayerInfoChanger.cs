@@ -16,16 +16,13 @@ public partial class PlayerInfoChanger : Node2D
 	{
 		if (ItemIndex == (int)Items.candle)
 		{
-			DarknessControl.playerSight = 5;
-			global.playerSight = DarknessControl.playerSight;
-			DarknessControl.MakeAroundLight(player.darktilegrid, player.actualtilegrid,
-			 player.darktilegrid.LocalToMap(player.GlobalPosition), true);
+			
+			player.EmitSignal(Player.SignalName.SomethingChanged, Global.candle);
+
 		}
 		if (ItemIndex == (int)Items.sword)
 		{
-			player.power+= 50;
-			global.playerPower = player.power;
-			global.playerattackDistance = 2;
+			
 			player.EmitSignal(Player.SignalName.SomethingChanged, $"{Global.power}{Global.sword}"); //power, sword
 		}
 	}

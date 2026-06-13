@@ -1,0 +1,63 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Runtime.CompilerServices;
+
+public partial class Inventory : TextureRect
+{
+	 [Signal]
+    public delegate void SwordUseEventHandler();
+	private Global global;
+	Player player;
+	GridContainer gridContainer;
+	ButtonCell textureButton;
+
+	public List<ButtonCell> items = new List<ButtonCell>();
+	public override void _Ready()
+	{
+		global = GetNode<Global>("/root/Global");
+		gridContainer = GetNode<GridContainer>("./GridContainer");
+		textureButton = GetNode<ButtonCell>("../ButtonCell");
+		player = GetNode<Player>("../../../Player");
+		player.SomethingChanged += NormalItemADD;
+		Visible = false;
+		if(!global.isitfirstLoad)
+		{
+			foreach(var item in global.infoOfitems)
+			{
+				ItemADD(item);
+			}
+			 
+		}
+	
+	
+	}
+	private void ItemADD(string diff)
+	{
+		ButtonCell dupedButton = (ButtonCell)textureButton.Duplicate();
+		items.Add(dupedButton);
+		gridContainer.AddChild(dupedButton);
+		dupedButton.whatItemButton = diff;
+		if(diff == Global.candle)
+		{
+			dupedButton.ChangeTexture(98f, 128f, 12f, 16f);
+			
+		}
+		else if(diff == Global.sword)
+		{
+			dupedButton.ChangeTexture(0f, 0f, 16f, 15f);
+		}
+		dupedButton.Visible = true;
+	}
+	private void NormalItemADD(string diff)
+	{
+		if(items.Count >= 16)
+		{
+			return;
+		}
+		ItemADD(diff);
+		global.infoOfitems.Add(diff);
+	}
+
+}

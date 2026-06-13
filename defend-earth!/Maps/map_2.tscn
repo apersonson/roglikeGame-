@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://csqwkhuv1ui8n" path="res://assets/Sheet.png" id="2_gup85"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="3_4cnnb"]
 [ext_resource type="PackedScene" uid="uid://ctw8okuiqas" path="res://Scenes/player.tscn" id="4_86g4v"]
-[ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="5_b6xp1"]
-[ext_resource type="Script" uid="uid://b5qf6d2uxjgf2" path="res://Scripts/HpBar.cs" id="6_sff22"]
 [ext_resource type="PackedScene" uid="uid://dqq261a3sjxfx" path="res://Scenes/ui.tscn" id="7_ogagm"]
 [ext_resource type="PackedScene" uid="uid://d4ltbs0uhrvxk" path="res://Scenes/EnemySkel.tscn" id="8_gup85"]
 
@@ -400,14 +398,6 @@ texture = ExtResource("3_4cnnb")
 [sub_resource type="TileSet" id="TileSet_3rgo1"]
 sources/0 = SubResource("TileSetAtlasSource_wccct")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7n0ak"]
-atlas = ExtResource("3_4cnnb")
-region = Rect2(136, 16, 24, 5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_odc5t"]
-atlas = ExtResource("5_b6xp1")
-region = Rect2(114, 24, 24, 5)
-
 [node name="map_2" type="Node2D" unique_id=504444289]
 
 [node name="Layers" type="Node2D" parent="." unique_id=1147535944]
@@ -431,22 +421,12 @@ tile_set = SubResource("TileSet_3rgo1")
 player = NodePath("../../Player")
 
 [node name="Player" parent="." unique_id=274412920 node_paths=PackedStringArray("darktilegrid", "actualtilegrid", "Itemtilegrid") instance=ExtResource("4_86g4v")]
+unique_name_in_owner = true
 position = Vector2(-201.00002, -168.00002)
 scale = Vector2(0.1, 0.1)
 darktilegrid = NodePath("../Layers/DarkMapLayer")
 actualtilegrid = NodePath("../Layers/ActualMapLayer")
 Itemtilegrid = NodePath("../Layers/ItemMapLayer")
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Player" unique_id=1481089708]
-offset_left = -90.00006
-offset_top = -110.00002
-offset_right = 117.99994
-offset_bottom = -80.00002
-nine_patch_stretch = true
-texture_under = SubResource("AtlasTexture_7n0ak")
-texture_progress = SubResource("AtlasTexture_odc5t")
-tint_progress = Color(0.80784315, 0, 0, 1)
-script = ExtResource("6_sff22")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1410147544]
 position = Vector2(-216.99998, -204.99998)
