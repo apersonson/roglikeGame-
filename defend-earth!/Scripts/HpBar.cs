@@ -11,7 +11,9 @@ public partial class HpBar : TextureProgressBar
 		    	 global = GetNode<Global>("/root/Global");
 
 		player = GetParent<Player>();
-	 Callable.From(AfterPlayer).CallDeferred();
+				 Callable.From(AfterPlayer).CallDeferred();
+
+        
 	}
 	public  void dothis(string diff) //change later it as signal
 	{
@@ -24,8 +26,15 @@ public partial class HpBar : TextureProgressBar
 	}
 	private void AfterPlayer()
 	{
-		MaxValue = player.maxHP;
+		if (!IsInsideTree()) 
+        {
+        return; 
+        }
+		 if (IsInstanceValid(this))
+        {
+			MaxValue = player.maxHP;
 		Value = player.hp;
 		player.SomethingChanged+= dothis; //if there is a problem of signal with text ui, try to fix it then
+        }
 	}
 }

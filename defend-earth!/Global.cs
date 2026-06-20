@@ -23,13 +23,28 @@ public partial class Global : Node
     public int playerattackDistance = 1;
     public List<string> infoOfitems = new List<string>();
     public int turn = 0;
+
     public override void _Ready()
     {
         Viewport root = GetTree().Root;
         // Using a negative index counts from the end, so this gets the last child node of `root`.
         CurrentScene = root.GetChild(-1);
     }
+    public void InitializeVars()
+    {
+        
+    isitfirstLoad = true;
+    playerHP = 0;             // 기본값 0으로 세팅 (원하는 시작 수치가 있다면 숫자를 바꿔주세요!)
+    playerPower = 0;          // 기본값 0
+    playerSight = 0;          // 기본값 0
+    playerAnime = "default";
+    playerattackDistance = 1;
+    turn = 0;
 
+    // 리스트는 안에 내용물 다 비우고 새로 시작하도록 깔끔하게 밀어버립니다.
+    infoOfitems.Clear(); 
+
+    }
 	public void GotoScene(string path)
 {
 	if (isChangingScene) 

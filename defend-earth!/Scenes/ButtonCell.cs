@@ -10,17 +10,26 @@ public partial class ButtonCell : TextureButton
     public override void _Ready()
     {
         Pressed += PressedMethod;
-		Callable.From(InitializeParent).CallDeferred();
+       
+        Callable.From(InitializeParent).CallDeferred();
+
     }
 	private void InitializeParent()
 	{
-        if(whatItemButton == null)
+        if (!IsInsideTree()) 
+        {
+        return; 
+        }
+        if(IsInstanceValid(this))
+        {
+          if(whatItemButton == null)
         {
             return;
         }
 		inventory = GetNodeOrNull<Inventory>("../..");
         global = GetNode<Global>("/root/Global");
-        player = GetNode<Player>("../../../../../Player");
+        player = GetNode<Player>("../../../../../Player");   
+        }
 	}
 	public void ChangeTexture(float x, float y, float width, float height)
     {

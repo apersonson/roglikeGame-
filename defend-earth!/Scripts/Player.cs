@@ -3,6 +3,8 @@ using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
+//I dont know why the unique name fuction doesnt work TT
+
 public partial class Player : CharacterBody2D
 {
 	[Signal]
@@ -23,6 +25,7 @@ public partial class Player : CharacterBody2D
 	AnimatedSprite2D MyAnime;
 	private AttackControl attackControl;
 	private Inventory inventory;
+
 	Vector2I PositionBeforeMove;
 	Vector2I startpos;	
 	public int hp;
@@ -60,6 +63,7 @@ public partial class Player : CharacterBody2D
 		}
 		inventory.SwordUse+= Animechange;
 		attackControl.Attack += Attackanime;
+		SomethingChanged += CheckThings;
 	}
 	//check if there is more than one input
 	public override void _UnhandledInput(InputEvent @event)
@@ -145,5 +149,13 @@ public partial class Player : CharacterBody2D
 		 await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
 		 MyAnime.Animation = global.playerAnime;
 		 MyAnime.Play(global.playerAnime);
+	}
+	private void CheckThings(string diff)
+	{
+		if(hp <= 0)
+		{
+			global.InitializeVars();
+			GetTree().ChangeSceneToFile("res://Scenes/startmenu.tscn");
+		}
 	}
 }

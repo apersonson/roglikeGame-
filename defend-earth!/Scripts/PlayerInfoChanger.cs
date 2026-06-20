@@ -1,6 +1,6 @@
 using Godot;
 using System;
-
+ 
 public partial class PlayerInfoChanger : Node2D
 {
 	Player player;
