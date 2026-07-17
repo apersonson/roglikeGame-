@@ -5,6 +5,7 @@ public partial class DarknessControl : Node2D
 {
     private Global global;
     public static int playerSight = 3;
+    
     public override void _Ready()
     {
 		global = GetNode<Global>("/root/Global");
@@ -12,7 +13,8 @@ public partial class DarknessControl : Node2D
         {
             playerSight = global.playerSight;
         }
-    }
+        
+        }
     public static void MakeAroundLight(TileMapLayer darktilegrid, TileMapLayer actualtilegrid, Vector2I playerGridPos, bool isgray)
     {
         // We increase the cast bounds by 1. This gives us room to draw the "꼬다리" 
@@ -102,4 +104,5 @@ public partial class DarknessControl : Node2D
             if (e2 < dx) { err += dx; y0 += sy; }
         }
     }
+   
 }

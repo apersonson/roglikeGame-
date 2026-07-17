@@ -7,6 +7,7 @@ public partial class ButtonCell : TextureButton
     Player player;
     Global global;
 	public string whatItemButton;
+    public int index;
     public override void _Ready()
     {
         Pressed += PressedMethod;
@@ -55,7 +56,8 @@ public partial class ButtonCell : TextureButton
             player.power= 100;
 			global.playerPower = player.power;
 			global.playerattackDistance = 2;
-            inventory.EmitSignal(Inventory.SignalName.SwordUse);
+            player.carryWhat = Global.sword;
+            inventory.EmitSignal(Inventory.SignalName.HandUse);
             player.EmitSignal(Player.SignalName.ConditionChanged, Global.power);
             QueueFree();
         }
@@ -65,10 +67,21 @@ public partial class ButtonCell : TextureButton
 			global.playerSight = DarknessControl.playerSight;
 			DarknessControl.MakeAroundLight(player.darktilegrid, player.actualtilegrid,
 			 player.darktilegrid.LocalToMap(player.GlobalPosition), true);
+            inventory.EmitSignal(Inventory.SignalName.CandleFill);
             QueueFree();
+        }
+        inventory.items.RemoveAt(index);
+        global.infoOfitems.RemoveAt(index);
+        foreach(var item in inventory.items)
+        {
+            if(item.index > index)
+            {
+                item.index--;
+            }
         }
          global.turn++;
             player.EmitSignal(Player.SignalName.TurnChanged);
     }
 	
 }
+ 

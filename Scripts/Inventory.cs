@@ -3,11 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Runtime.CompilerServices;
+using System.Transactions;
 
 public partial class Inventory : TextureRect
 {
 	 [Signal]
-    public delegate void SwordUseEventHandler();
+    public delegate void HandUseEventHandler();//used in buttoncell
+	[Signal]
+	public delegate void CandleFillEventHandler();//used in buttoncell
 	private Global global;
 	Player player;
 	GridContainer gridContainer;
@@ -39,6 +42,7 @@ public partial class Inventory : TextureRect
 		items.Add(dupedButton);
 		gridContainer.AddChild(dupedButton);
 		dupedButton.whatItemButton = diff;
+		dupedButton.index = items.Count-1; 
 		if(diff == Global.candle)
 		{
 			dupedButton.ChangeTexture(98f, 128f, 12f, 16f);
@@ -58,6 +62,7 @@ public partial class Inventory : TextureRect
 		}
 		ItemADD(diff);
 		global.infoOfitems.Add(diff);
+
 	}
 
 }

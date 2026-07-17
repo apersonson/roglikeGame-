@@ -13,8 +13,8 @@ public partial class EnemySkel : CharacterBody2D
     [Signal]
     public delegate void EnemyHpChangedEventHandler();
 
-    public int enemyMaxHP = 70;
-    public int enemyHP = 70;
+    public int enemyMaxHP;
+    public int enemyHP;
 
     public override void _Ready()
     {

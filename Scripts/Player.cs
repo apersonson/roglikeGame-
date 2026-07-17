@@ -3,7 +3,7 @@ using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-//I dont know why the unique name fuction doesnt work TT
+//next time. ill use enum more TT
 
 public partial class Player : CharacterBody2D
 {
@@ -19,6 +19,8 @@ public partial class Player : CharacterBody2D
 
 	[Signal]
 	public delegate void TurnChangedEventHandler();
+	[Signal]
+	public delegate void candleOffEventHandler();
 	[Export]
 	public TileMapLayer darktilegrid; 
 	[Export]
@@ -33,6 +35,7 @@ public partial class Player : CharacterBody2D
 	Vector2I startpos;	
 	public int hp;
 	public int power;
+	public string carryWhat = "default";
 
 	public GameEasyInfo info;
 	private Global global;
@@ -59,7 +62,7 @@ public partial class Player : CharacterBody2D
 			power = info.power;
 					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.easyStartPos, true);
 
-		}
+		} 
 		else
 		{
 			Vector2I tiledStart = darktilegrid.LocalToMap(GlobalPosition);
@@ -70,7 +73,7 @@ public partial class Player : CharacterBody2D
 			DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,darktilegrid.LocalToMap(GlobalPosition), true);
 			EmitSignal(SignalName.ConditionChanged, $"{Global.Playershp}{Global.power}");
 		}
-		inventory.SwordUse+= Animechange;
+		inventory.HandUse+= Animechange;
 		attackControl.Attack += Attackanime;
 		ConditionChanged += CheckThings;
 	}
@@ -148,9 +151,13 @@ public partial class Player : CharacterBody2D
 	}
 	public void Animechange()
 	{
+		if(carryWhat == Global.sword)
+		{
 			MyAnime.Animation = Global.sword;
-			MyAnime.Play(Global.sword);
-			global.playerAnime = Global.sword;
+		MyAnime.Play(Global.sword);
+		global.playerAnime = Global.sword;
+		}
+		
 		
 	}
 	private async void Attackanime(int power, Vector2 playerPos)
@@ -163,18 +170,27 @@ public partial class Player : CharacterBody2D
 		if(MyAnime.Animation == Global.sword) MyAnime.Play("swordAttack");
 		global.turn++;
 		EmitSignal(SignalName.TurnChanged);
-		 MyAnime.Animation = global.playerAnime;
+		if (!IsInsideTree()) {return; }
+  		await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+		{
+          return;
+		}
+  		 MyAnime.Animation = global.playerAnime;
 		 MyAnime.Play(global.playerAnime);
 	}
 	private void CheckThings(string diff)
 	{
+
 		if(hp <= 0)
 		{
-			inventory.SwordUse-= Animechange;
+			inventory.HandUse-= Animechange;
 		attackControl.Attack -= Attackanime;
 		ConditionChanged -= CheckThings;
 			global.InitializeVars();
 			GetTree().ChangeSceneToFile("res://Scenes/startmenu.tscn");
 		}
 	}
+
+
 }
