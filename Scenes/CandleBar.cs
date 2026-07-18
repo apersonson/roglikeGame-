@@ -15,16 +15,20 @@ public partial class CandleBar : TextureProgressBar
 		player = GetParent<Player>();
 		player.TurnChanged += GetLow;
 		inventory.CandleFill += CandleFill;
-		MaxValue = 100;
+		if(Global.levels == Levels.easy)
+		{
+			MaxValue = 500;
 			Value = global.candlefire;
+		}
+		
 	}
 	private void CandleFill()
 	{
 		if(Global.levels == Levels.easy)
 		{
-			MaxValue = 100;
+			MaxValue = 500;
 			Value = global.candlefire;
-			global.candlefire = 100;
+			global.candlefire = 500;
 		}
 	}
 	private void GetLow()

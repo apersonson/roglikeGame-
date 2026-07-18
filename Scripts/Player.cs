@@ -124,7 +124,16 @@ public partial class Player : CharacterBody2D
 					global.playerHP = this.hp;
                     global.playerPower = this.power;
     				global.playerAnime = this.MyAnime.Animation;
+					string currentScenePath = GetTree().CurrentScene.SceneFilePath;   
+					if(currentScenePath == $"res://Maps/map_{global.MapN}.tscn" && global.MapN!=1)
+					{
+						GetTree().ChangeSceneToFile($"res://Maps/map_{global.MapN+1}.tscn");
+					}
+					else
+				{
 					GetTree().ChangeSceneToFile("res://Maps/map_2.tscn");
+				}
+				global.MapN++;
 				}
 				var checkItsWall = tileToGoDataNow.GetCustomData(Global.iswall);
 				if(!checkItsWall.AsBool())

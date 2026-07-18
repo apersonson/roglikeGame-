@@ -24,6 +24,9 @@ public partial class Global : Node
 	public int playerSight = 3;
 	public string playerAnime = "default";
     public int playerattackDistance = 1;
+    public int candlefire = 0;
+    public int MapN = 1;
+
     public List<string> infoOfitems = new List<string>();
     public int turn = 0;
 
@@ -44,7 +47,9 @@ public partial class Global : Node
     playerSight = 3;          
     playerAnime = "default";
     playerattackDistance = 1;
+    candlefire = 0;
     turn = 0;
+    MapN = 1;
 
     // 리스트는 안에 내용물 다 비우고 새로 시작하도록 깔끔하게 밀어버립니다.
     infoOfitems.Clear(); 
