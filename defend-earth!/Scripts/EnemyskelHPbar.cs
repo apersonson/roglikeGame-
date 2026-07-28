@@ -14,6 +14,10 @@ public partial class EnemyskelHPbar : TextureProgressBar
 	}
 	public void Whenchanged()
 	{
+		if (!IsInsideTree()) 
+        {
+        return; 
+        }
 		MaxValue = enemySkel.enemyMaxHP;
 		Value = enemySkel.enemyHP;
 	}

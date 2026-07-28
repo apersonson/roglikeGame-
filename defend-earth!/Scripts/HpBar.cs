@@ -19,7 +19,7 @@ public partial class HpBar : TextureProgressBar
 	{
 		if(diff.Contains(Global.Playershp))
 		{
-			MaxValue = player.maxHP;
+			MaxValue = global.maxHP;
 		Value = player.hp;
 		}
 		
@@ -32,9 +32,9 @@ public partial class HpBar : TextureProgressBar
         }
 		 if (IsInstanceValid(this))
         {
-			MaxValue = player.maxHP;
+			MaxValue = global.maxHP;
 		Value = player.hp;
-		player.SomethingChanged+= dothis; //if there is a problem of signal with text ui, try to fix it then
+		player.ConditionChanged+= dothis; //if there is a problem of signal with text ui, try to fix it then
         }
 	}
 }

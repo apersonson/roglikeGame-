@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://vtt7sffkfvmh"]
+
+[ext_resource type="PackedScene" uid="uid://cjgrh52w31v67" path="res://Maps/game_easy.tscn" id="1_irc0x"]
+
+[node name="GameMedium" unique_id=504444289 instance=ExtResource("1_irc0x")]
+
+[editable path="CanvasLayer/UI"]

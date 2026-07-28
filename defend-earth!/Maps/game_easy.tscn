@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://csqwkhuv1ui8n" path="res://assets/Sheet.png" id="3_dmm58"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="4_l4jc2"]
 [ext_resource type="PackedScene" uid="uid://ctw8okuiqas" path="res://Scenes/player.tscn" id="5_ej8dj"]
+[ext_resource type="Script" uid="uid://dq58l2cvga2q4" path="res://Scripts/ItemControl.cs" id="7_1qxlp"]
 [ext_resource type="PackedScene" uid="uid://dqq261a3sjxfx" path="res://Scenes/ui.tscn" id="8_egwa8"]
+[ext_resource type="Script" uid="uid://bco5upqpvnhhd" path="res://Scripts/EnemyAdjust.cs" id="8_xhqos"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t3o47"]
 texture = ExtResource("2_2ujdh")
@@ -409,7 +411,6 @@ tile_map_data = PackedByteArray("AADz//T/AAANAAAAAADy//T/AAANAAAAAADy//X/AAANAAA
 tile_set = SubResource("TileSet_lc4h4")
 
 [node name="ItemMapLayer" type="TileMapLayer" parent="Layers" unique_id=574827346]
-tile_map_data = PackedByteArray("AAD2//T/AAAGAAgAAAD3/wAAAAAGAAgAAAAWAOr/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_y8dhm")
 
 [node name="DarkMapLayer" type="TileMapLayer" parent="Layers" unique_id=115812153]
@@ -434,5 +435,11 @@ position_smoothing_enabled = true
 
 [node name="UI" parent="CanvasLayer" unique_id=240968129 node_paths=PackedStringArray("player") instance=ExtResource("8_egwa8")]
 player = NodePath("../../Player")
+
+[node name="ItemControl" type="Node2D" parent="." unique_id=316786894]
+script = ExtResource("7_1qxlp")
+
+[node name="EnemyAdjust" type="Node2D" parent="." unique_id=1232405813]
+script = ExtResource("8_xhqos")
 
 [editable path="CanvasLayer/UI"]

@@ -3,9 +3,9 @@ using System;
 
 public partial class EnemySkel : CharacterBody2D
 {
-    [Export] Player player;
-    [Export] private TileMapLayer actualmap;
-    [Export] private AttackControl attackControl;
+    Player player;
+    private TileMapLayer actualmap;
+    private AttackControl attackControl;
     private AStarGrid2D astarGrid = new AStarGrid2D();
 
     private Global global;
@@ -13,13 +13,17 @@ public partial class EnemySkel : CharacterBody2D
     [Signal]
     public delegate void EnemyHpChangedEventHandler();
 
-    public int enemyMaxHP = 70;
-    public int enemyHP = 70;
+    public int enemyMaxHP;
+    public int enemyHP;
 
     public override void _Ready()
     {
+        player = GetParent().GetNode<Player>("%Player");
+        actualmap = GetParent().GetNode<TileMapLayer>("%ActualMapLayer");
+        attackControl = player.GetNode<AttackControl>("AttackControl");
         global = GetNode<Global>("/root/Global");
-        
+        Vector2I tiledStart = actualmap.LocalToMap(GlobalPosition);
+			GlobalPosition = actualmap.MapToLocal(tiledStart);
         if (attackControl == null)
             attackControl = GetNode<AttackControl>("../Player/AttackControl");
         
@@ -33,6 +37,10 @@ public partial class EnemySkel : CharacterBody2D
 
     private void MoveandDoSomething()
     {
+        if (!IsInsideTree()) 
+        {
+        return; 
+        }
         if (!GodotObject.IsInstanceValid(this)) return;
 
         Vector2I playerTilePos = actualmap.LocalToMap(player.GlobalPosition);
@@ -46,11 +54,11 @@ public partial class EnemySkel : CharacterBody2D
             return;
         }
          
-        // 1. Use Godot's specific Array type holding Vector2I
+        //Use Godot's specific Array type holding Vector2I
         Godot.Collections.Array<Vector2I> paths = astarGrid.GetIdPath(enemyTilePos, playerTilePos);
 
-        // 2. ALWAYS check if a valid next step exists before grabbing index [1]!
-        // If you are already at the target, or the path is blocked, paths[1] will crash the game.
+        //ALWAYS check if a valid next step exists before grabbing index [1]!
+        //If you are already at the target, or the path is blocked, paths[1] will crash the game.
         if (paths.Count > 2) 
         {
             // FIXED: Added MapToLocal so grid numbers turn into pixel offsets properly
@@ -60,18 +68,21 @@ public partial class EnemySkel : CharacterBody2D
         }
         else if (paths.Count <= 2)
         {
-            // FIXED: Added MapToLocal here as well
             Vector2 localPos = actualmap.MapToLocal(paths[0]);
             GlobalPosition = actualmap.ToGlobal(localPos);
              global.playerHP -= 20;
-            player.hp -= 20; //I think I can put some attack anime in here but let's do later
-            player.EmitSignal(Player.SignalName.SomethingChanged, $"{Global.Playershp}");
+            player.hp -= 20-global.playerShield; //I think I can put some attack anime in here but let's do later
+            player.EmitSignal(Player.SignalName.ConditionChanged, $"{Global.Playershp}");
         }
         
     }
 
     private void ifAttacked(int power, Vector2 playerPos)
     {
+        if (!IsInsideTree()) 
+        {
+        return; 
+        }
         if (!GodotObject.IsInstanceValid(this)) return;
 
         Vector2I playerTilePos = actualmap.LocalToMap(playerPos);

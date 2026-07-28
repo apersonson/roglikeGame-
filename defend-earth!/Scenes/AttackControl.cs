@@ -15,6 +15,10 @@ public partial class AttackControl : Node2D
 	}
     public override void _UnhandledInput(InputEvent @event)
     {
+		if (!IsInsideTree()) 
+        {
+        return; 
+        }
         if(@event.IsActionPressed("attack"))
 		{
 			EmitSignal(SignalName.Attack, player.power, player.GlobalPosition);

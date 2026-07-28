@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bk8rjtkbb6mce"]
 
 [ext_resource type="Script" uid="uid://db5n0xfvvj82e" path="res://Scripts/EasyStartButton.cs" id="1_n8kcp"]
+[ext_resource type="Script" uid="uid://cy802fn4p5cpq" path="res://Scripts/mediumStartButton.cs" id="2_62a3i"]
+[ext_resource type="Script" uid="uid://c8bu8jsvefkuk" path="res://Scripts/Initializevars.cs" id="3_bk022"]
 
 [node name="startmenu" type="Node2D" unique_id=1164055550]
 
@@ -21,7 +23,23 @@ theme_override_colors/icon_normal_color = Color(0.27387273, 0.27387273, 0.273872
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_pressed_color = Color(0.89059, 0.89059, 0.8905901, 1)
 theme_override_font_sizes/font_size = 45
-text = "Play"
+text = "Play (Easy)"
 script = ExtResource("1_n8kcp")
+
+[node name="Button2" type="Button" parent="." unique_id=685180322]
+offset_left = -160.0
+offset_top = 93.0
+offset_right = 174.0
+offset_bottom = 147.0
+text = "developing level"
+script = ExtResource("2_62a3i")
+
+[node name="Button3" type="Button" parent="." unique_id=1297705253]
+offset_left = 175.0
+offset_top = -244.0
+offset_right = 320.0
+offset_bottom = -202.0
+text = "initialize data"
+script = ExtResource("3_bk022")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2000868008]

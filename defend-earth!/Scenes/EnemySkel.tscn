@@ -3,9 +3,42 @@
 [ext_resource type="Script" uid="uid://ujlk25dc2jlk" path="res://Scenes/EnemySkel.cs" id="1_7edl6"]
 [ext_resource type="Texture2D" uid="uid://c017xd8djktwb" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_White/Skeleton_With_VFX/Skeleton_01_White_Idle.png" id="1_arsgb"]
 [ext_resource type="Texture2D" uid="uid://dd4cd1wqinw4" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_White/Skeleton_With_VFX/Skeleton_01_White_Die.png" id="2_7edl6"]
+[ext_resource type="Texture2D" uid="uid://bjedv6qku4ddb" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_Yellow/Skeleton_With_VFX/Skeleton_01_Yellow_Idle.png" id="2_t64df"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="4_6m4fc"]
 [ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="5_t64df"]
 [ext_resource type="Script" uid="uid://545n7ckd0i7n" path="res://Scripts/EnemyskelHPbar.cs" id="6_a42u5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lv60"]
+atlas = ExtResource("2_t64df")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itgy3"]
+atlas = ExtResource("2_t64df")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w45se"]
+atlas = ExtResource("2_t64df")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgk5n"]
+atlas = ExtResource("2_t64df")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fo6th"]
+atlas = ExtResource("2_t64df")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssmkg"]
+atlas = ExtResource("2_t64df")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d500g"]
+atlas = ExtResource("2_t64df")
+region = Rect2(576, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_160d7"]
+atlas = ExtResource("2_t64df")
+region = Rect2(672, 0, 96, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4f3kk"]
 atlas = ExtResource("1_arsgb")
@@ -95,6 +128,35 @@ region = Rect2(0, 0, 96, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_5lv60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itgy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w45se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgk5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fo6th")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssmkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d500g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_160d7")
+}],
+"loop": true,
+"name": &"boss",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_4f3kk")
 }, {
 "duration": 1.0,
@@ -163,7 +225,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_u10tf")
 }],
 "loop": false,
-"name": &"new_animation",
+"name": &"die",
 "speed": 13.0
 }]
 
@@ -183,18 +245,20 @@ region = Rect2(66, 15, 24, 5)
 script = ExtResource("1_7edl6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1756837393]
+position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_26e3v")
 autoplay = "default"
+frame_progress = 0.83170915
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981845160]
-position = Vector2(-3, 10)
+position = Vector2(-3, -15)
 shape = SubResource("CapsuleShape2D_dbhsx")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=431408526]
 offset_left = -38.0
-offset_top = -36.0
+offset_top = -57.0
 offset_right = 27.0
-offset_bottom = -25.0
+offset_bottom = -46.0
 nine_patch_stretch = true
 texture_under = SubResource("AtlasTexture_26e3v")
 texture_progress = SubResource("AtlasTexture_dbhsx")

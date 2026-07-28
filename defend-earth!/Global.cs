@@ -1,4 +1,5 @@
 using Godot;
+using System;
 using System.Collections.Generic;
 
 public partial class Global : Node
@@ -13,14 +14,25 @@ public partial class Global : Node
 	public const string power = "power";
 	public const string isgotoanother = "isgotoanother";
     public const string candle = "candle";
+    public const string shield = "shield";
+    public const string potionS = "potionS";
+    public const string potionL = "potionL";
+    public const string treasure = "treasure";
 	//the gray tile coodination for darktilegrid
-	public static Vector2I gray = new Vector2I(28, 1);//
-	public static Vector2I black = new Vector2I(9, 1);//
+	public static Vector2I gray = new Vector2I(28, 1);
+	public static Vector2I black = new Vector2I(9, 1);
+   public static Levels levels = 0;
 	public int playerHP;
+    public int maxHP = 100;
 	public int playerPower;
-	public int playerSight;
+    public int playerShield = 0;
+	public int playerSight = 3;
 	public string playerAnime = "default";
     public int playerattackDistance = 1;
+    public int candlefire = 0;
+    public int MapN = 1;
+    public int treasures = 0;
+
     public List<string> infoOfitems = new List<string>();
     public int turn = 0;
 
@@ -34,14 +46,19 @@ public partial class Global : Node
     {
         
     isitfirstLoad = true;
-    playerHP = 0;             // 기본값 0으로 세팅 (원하는 시작 수치가 있다면 숫자를 바꿔주세요!)
-    playerPower = 0;          // 기본값 0
-    playerSight = 0;          // 기본값 0
+    levels = 0;
+    playerHP = 0;
+    maxHP = 100;             
+    playerPower = 0;          
+    playerShield = 0;
+    playerSight = 3;          
     playerAnime = "default";
     playerattackDistance = 1;
+    candlefire = 0;
     turn = 0;
-
-    // 리스트는 안에 내용물 다 비우고 새로 시작하도록 깔끔하게 밀어버립니다.
+    MapN = 1;
+    treasures = 0;
+    //clear the list
     infoOfitems.Clear(); 
 
     }
@@ -86,4 +103,11 @@ public void DeferredGotoScene(string path)
     GetTree().CurrentScene = CurrentScene;
 	isChangingScene = false;
 }
+}
+
+[Flags]
+public enum Levels{
+    easy = 0,
+    medium = 1,
+    LetsGo = 2,
 }

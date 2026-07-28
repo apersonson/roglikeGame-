@@ -11,6 +11,7 @@ public partial class EasyStartButton : Button
 
 	public void IfButtonPressed()
 	{
+		Global.levels = Levels.easy;
 		GetTree().ChangeSceneToFile("res://Maps/game_easy.tscn");
 	}
 }

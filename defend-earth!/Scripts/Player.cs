@@ -3,7 +3,8 @@ using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-//I dont know why the unique name fuction doesnt work TT
+//next time. ill use enum more TT
+//items, candle, maxhp, enemys, maps that's what changes when the level changes
 
 public partial class Player : CharacterBody2D
 {
@@ -11,11 +12,17 @@ public partial class Player : CharacterBody2D
     public delegate void GotItemEventHandler(int ItemIndex);
 
 	[Signal]
-	//diff can be:power, hp ,sword, candle and add if you need!
-	public delegate void SomethingChangedEventHandler(string diff);
+	//diff can be:sword, candle and add if you need!
+	public delegate void SomethingChangedEventHandler(string diff); //it is only for items
+	
+	[Signal]
+	//power, hp, shield
+	public delegate void ConditionChangedEventHandler(string cdiff);
 
 	[Signal]
 	public delegate void TurnChangedEventHandler();
+	[Signal]
+	public delegate void candleOffEventHandler();
 	[Export]
 	public TileMapLayer darktilegrid; 
 	[Export]
@@ -29,8 +36,8 @@ public partial class Player : CharacterBody2D
 	Vector2I PositionBeforeMove;
 	Vector2I startpos;	
 	public int hp;
-	public int maxHP = 100;
 	public int power;
+	public string carryWhat = "default";
 
 	public GameEasyInfo info;
 	private Global global;
@@ -43,27 +50,34 @@ public partial class Player : CharacterBody2D
 		attackControl = GetNode<AttackControl>("./AttackControl");
 		inventory = GetNode<Inventory>("../CanvasLayer/UI/TextureRect");
 		darktilegrid.Visible = true;
-		//if there a hard mode added, then check if it's null and get another parent then
-		info = GetParentOrNull<GameEasyInfo>(); 
+		//if there a hard mode added, then add more
+		if(Global.levels == Levels.easy)
+		{
+			info = GetParentOrNull<GameEasyInfo>(); 
+
+		}
 		if(info != null && global.isitfirstLoad)
 		{
 			GlobalPosition = darktilegrid.MapToLocal(info.easyStartPos);
 			hp = info.hp;
-			maxHP = info.hp;
+			global.maxHP = info.hp;
 			power = info.power;
 					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.easyStartPos, true);
 
-		}
+		} 
 		else
 		{
+			Vector2I tiledStart = darktilegrid.LocalToMap(GlobalPosition);
+			GlobalPosition = darktilegrid.MapToLocal(tiledStart);
 			hp = global.playerHP;
 			power = global.playerPower;
 			MyAnime.Play(global.playerAnime);
-					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,darktilegrid.LocalToMap(GlobalPosition), true);
+			DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,darktilegrid.LocalToMap(GlobalPosition), true);
+			EmitSignal(SignalName.ConditionChanged, $"{Global.Playershp}{Global.power}");
 		}
-		inventory.SwordUse+= Animechange;
+		inventory.HandUse+= Animechange;
 		attackControl.Attack += Attackanime;
-		SomethingChanged += CheckThings;
+		ConditionChanged += CheckThings;
 	}
 	//check if there is more than one input
 	public override void _UnhandledInput(InputEvent @event)
@@ -85,6 +99,10 @@ public partial class Player : CharacterBody2D
 	
 	public void Move(Vector2I dir)
 	{
+		if (!IsInsideTree()) 
+        {
+        return; 
+        }
 		bool wasWall = true;
         //현재 내가 몇 번째 칸에 있는지부터 구함
         Vector2I currentTile = actualtilegrid.LocalToMap(GlobalPosition); 
@@ -108,7 +126,16 @@ public partial class Player : CharacterBody2D
 					global.playerHP = this.hp;
                     global.playerPower = this.power;
     				global.playerAnime = this.MyAnime.Animation;
+					string currentScenePath = GetTree().CurrentScene.SceneFilePath;   
+					if(currentScenePath == $"res://Maps/map_{global.MapN}.tscn" && global.MapN!=1)
+					{
+						GetTree().ChangeSceneToFile($"res://Maps/map_{global.MapN+1}.tscn");
+					}
+					else
+				{
 					GetTree().ChangeSceneToFile("res://Maps/map_2.tscn");
+				}
+				global.MapN++;
 				}
 				var checkItsWall = tileToGoDataNow.GetCustomData(Global.iswall);
 				if(!checkItsWall.AsBool())
@@ -135,27 +162,46 @@ public partial class Player : CharacterBody2D
 	}
 	public void Animechange()
 	{
+		if(carryWhat == Global.sword)
+		{
 			MyAnime.Animation = Global.sword;
-			MyAnime.Play(Global.sword);
-			global.playerAnime = Global.sword;
+		MyAnime.Play(Global.sword);
+		global.playerAnime = Global.sword;
+		}
+		
 		
 	}
 	private async void Attackanime(int power, Vector2 playerPos)
 	{
+		if (!IsInsideTree()) 
+        {
+        return; 
+        }
 		if(MyAnime.Animation == "default") 		MyAnime.Play("punchAttack");
 		if(MyAnime.Animation == Global.sword) MyAnime.Play("swordAttack");
 		global.turn++;
 		EmitSignal(SignalName.TurnChanged);
-		 await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
-		 MyAnime.Animation = global.playerAnime;
+		if (!IsInsideTree()) {return; }
+  		await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+		{
+          return;
+		}
+  		 MyAnime.Animation = global.playerAnime;
 		 MyAnime.Play(global.playerAnime);
 	}
 	private void CheckThings(string diff)
 	{
+
 		if(hp <= 0)
 		{
+			inventory.HandUse-= Animechange;
+		attackControl.Attack -= Attackanime;
+		ConditionChanged -= CheckThings;
 			global.InitializeVars();
 			GetTree().ChangeSceneToFile("res://Scenes/startmenu.tscn");
 		}
 	}
+
+
 }
