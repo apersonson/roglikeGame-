@@ -23,6 +23,9 @@ public partial class Player : CharacterBody2D
 	public delegate void TurnChangedEventHandler();
 	[Signal]
 	public delegate void candleOffEventHandler();
+	[Signal]
+	public delegate void StartOffEventHandler();
+	
 	[Export]
 	public TileMapLayer darktilegrid; 
 	[Export]
@@ -39,13 +42,18 @@ public partial class Player : CharacterBody2D
 	public int power;
 	public string carryWhat = "default";
 
-	public GameEasyInfo info;
+	public GameInfo info;
 	private Global global;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-    	 global = GetNode<Global>("/root/Global");
+		CallDeferred(nameof(Waitand));
+    	
+	}
+	public void Waitand()
+	{
+		 global = GetNode<Global>("/root/Global");
 		MyAnime = GetNode<AnimatedSprite2D>("./anime");
 		attackControl = GetNode<AttackControl>("./AttackControl");
 		inventory = GetNode<Inventory>("../CanvasLayer/UI/TextureRect");
@@ -56,13 +64,17 @@ public partial class Player : CharacterBody2D
 			info = GetParentOrNull<GameEasyInfo>(); 
 
 		}
+		else if(Global.levels == Levels.medium)
+		{
+			info = GetParentOrNull<GameMediumInfo>(); 
+		}
 		if(info != null && global.isitfirstLoad)
 		{
-			GlobalPosition = darktilegrid.MapToLocal(info.easyStartPos);
+			GlobalPosition = darktilegrid.MapToLocal(info.StartPos);
 			hp = info.hp;
 			global.maxHP = info.hp;
 			power = info.power;
-					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.easyStartPos, true);
+					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.StartPos, true);
 
 		} 
 		else
@@ -78,6 +90,7 @@ public partial class Player : CharacterBody2D
 		inventory.HandUse+= Animechange;
 		attackControl.Attack += Attackanime;
 		ConditionChanged += CheckThings;
+		EmitSignal(SignalName.StartOff);
 	}
 	//check if there is more than one input
 	public override void _UnhandledInput(InputEvent @event)

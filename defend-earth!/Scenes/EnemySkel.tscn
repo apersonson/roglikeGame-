@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dd4cd1wqinw4" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_White/Skeleton_With_VFX/Skeleton_01_White_Die.png" id="2_7edl6"]
 [ext_resource type="Texture2D" uid="uid://bjedv6qku4ddb" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_Yellow/Skeleton_With_VFX/Skeleton_01_Yellow_Idle.png" id="2_t64df"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="4_6m4fc"]
+[ext_resource type="Texture2D" uid="uid://b108lv5ujhu30" path="res://assets/Golem_1_idle.png" id="5_a42u5"]
 [ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="5_t64df"]
 [ext_resource type="Script" uid="uid://545n7ckd0i7n" path="res://Scripts/EnemyskelHPbar.cs" id="6_a42u5"]
 
@@ -124,6 +125,38 @@ region = Rect2(96, 0, 96, 64)
 atlas = ExtResource("2_7edl6")
 region = Rect2(0, 0, 96, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dgu7"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(0, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhs1i"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(90, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sc25"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(180, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r1in"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(270, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s53h"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(360, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alq2o"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(450, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1rk4"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(540, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0d40"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(630, 0, 90, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_26e3v"]
 animations = [{
 "frames": [{
@@ -227,6 +260,35 @@ animations = [{
 "loop": false,
 "name": &"die",
 "speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dgu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhs1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sc25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r1in")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6s53h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alq2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1rk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0d40")
+}],
+"loop": true,
+"name": &"golem",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dbhsx"]
@@ -247,8 +309,9 @@ script = ExtResource("1_7edl6")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1756837393]
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_26e3v")
+animation = &"golem"
 autoplay = "default"
-frame_progress = 0.83170915
+frame_progress = 0.89614946
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981845160]
 position = Vector2(-3, -15)

@@ -15,6 +15,8 @@ public partial class EnemySkel : CharacterBody2D
 
     public int enemyMaxHP;
     public int enemyHP;
+    public int attack;
+    public int attackdistance; 
 
     public override void _Ready()
     {
@@ -66,12 +68,12 @@ public partial class EnemySkel : CharacterBody2D
             GlobalPosition = actualmap.ToGlobal(localPos);
 
         }
-        else if (paths.Count <= 2)
+        else if (paths.Count <= attackdistance)
         {
             Vector2 localPos = actualmap.MapToLocal(paths[0]);
             GlobalPosition = actualmap.ToGlobal(localPos);
-             global.playerHP -= 20;
-            player.hp -= 20-global.playerShield; //I think I can put some attack anime in here but let's do later
+             global.playerHP -= attack-global.playerShield;
+            player.hp -= attack-global.playerShield; //I think I can put some attack anime in here but let's do later
             player.EmitSignal(Player.SignalName.ConditionChanged, $"{Global.Playershp}");
         }
         

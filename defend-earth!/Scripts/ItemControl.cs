@@ -48,6 +48,30 @@ public partial class ItemControl : Node2D
 				Addtile(new Vector2I(196, -23), treasure);
 			}
 		}
+		if(Global.levels == Levels.medium)
+			{
+				if(currentScenePath == "res://Maps/game_medium.tscn")
+				{
+				Addtile(new Vector2I(-9, 0), candle);
+				Addtile(new Vector2I(22, -22), candle);
+				Addtile(new Vector2I(49, -17), candle);
+				}
+				else if(currentScenePath == "res://Maps/map_2.tscn")
+				{
+				Addtile(new Vector2I(42, -2), sword);
+				}
+				else if(currentScenePath == "res://Maps/map_3.tscn")
+				{
+				Addtile(new Vector2I(12, -20), potionS);
+				Addtile(new Vector2I(33, -20), potionS);
+				Addtile(new Vector2I(33, -21), potionS);
+				Addtile(new Vector2I(85, -23), potionL);
+				Addtile(new Vector2I(101, -23), potionS);
+				Addtile(new Vector2I(119, -37), shield);
+				Addtile(new Vector2I(196, -19), treasure);
+				Addtile(new Vector2I(196, -23), treasure);
+				}
+			}
 	}
 	private void Addtile(Vector2I coord, Vector2I atla)
 	{
