@@ -27,6 +27,7 @@ public partial class mediumStartButton : Button
 	}
 	public void IfButtonPressed()
 	{
+		Global.levels = Levels.medium;
 		GetTree().ChangeSceneToFile("res://Maps/game_medium.tscn");
 	}
 	private void HideIt()

@@ -15,6 +15,11 @@ public partial class HpBar : TextureProgressBar
 
         
 	}
+	public void Start()
+	{
+		MaxValue = global.maxHP;
+		Value = player.hp;
+	}
 	public  void dothis(string diff) //change later it as signal
 	{
 		if(diff.Contains(Global.Playershp))
@@ -32,9 +37,9 @@ public partial class HpBar : TextureProgressBar
         }
 		 if (IsInstanceValid(this))
         {
-			MaxValue = global.maxHP;
-		Value = player.hp;
+			
 		player.ConditionChanged+= dothis; //if there is a problem of signal with text ui, try to fix it then
+		player.StartOff += Start;
         }
 	}
 }

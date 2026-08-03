@@ -8,11 +8,9 @@ public partial class ClearButton : Button
 	public override void _Ready()
 	{
 		global = GetNode<Global>("/root/Global");
-		if(Global.levels == Levels.easy)
-		{
+	
 			using var file = FileAccess.Open("res://completeLevelsData.txt", FileAccess.ModeFlags.Write);
 			file.StoreVar((int)Global.levels);
-		}
 		Pressed += Ifpressed;
 	}
 	private void Ifpressed ()
