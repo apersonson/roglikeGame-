@@ -42,6 +42,10 @@ public partial class PlayerInfoChanger : Node2D
 			player.EmitSignal(Player.SignalName.SomethingChanged, Global.potionL);
 
 		}
+		else if(ItemIndex == (int)Items.key)
+		{
+			player.EmitSignal(Player.SignalName.SomethingChanged, Global.key);
+		}
 		else if(ItemIndex == (int)Items.treasure)
 		{
 			player.EmitSignal(Player.SignalName.SomethingChanged, Global.treasure);
@@ -62,5 +66,6 @@ enum Items
 	shield = 26,
 	potionS = 29,
 	potionL = 30,
+	key = 70,
 	treasure = 72
 }

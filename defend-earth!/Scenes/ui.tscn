@@ -15,13 +15,16 @@ region = Rect2(28, 0, 75, 75)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m78vo"]
 atlas = ExtResource("3_2246s")
-region = Rect2(114, 128, 12, 16)
+region = Rect2(81, 128, 14, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nf4gj"]
 atlas = ExtResource("2_nf4gj")
 region = Rect2(34, 5, 13, 14)
 
 [sub_resource type="FontFile" id="FontFile_smcll"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
 cache/0/variation_coordinates = {}
 cache/0/face_index = 0
 cache/0/embolden = 0.0

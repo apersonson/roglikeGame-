@@ -84,6 +84,10 @@ public partial class ButtonCell : TextureButton
             player.hp+= 40;
             player.EmitSignal(Player.SignalName.ConditionChanged, Global.Playershp);
         }
+        else if(whatItemButton.Contains(Global.key))
+        {
+            UseKey();
+        }
         else if(whatItemButton.Contains(Global.treasure))
         {
             inventory.EmitSignal(Inventory.SignalName.Alert, "You can not use treasure");
@@ -113,6 +117,25 @@ public partial class ButtonCell : TextureButton
                     QueueFree();
 
     }
-	
+	private void UseKey()
+    {
+        Vector2I findfrom = player.actualtilegrid.LocalToMap(player.GlobalPosition);
+        for(int i = -1; i <= 1; i++)
+        {
+            for(int j = -1; j <= 1; j++)
+            {
+                Vector2I getHere = new Vector2I(findfrom.X+i, findfrom.Y+j);
+                TileData tileData = player.actualtilegrid.GetCellTileData(getHere);
+                if(tileData == null){return;}
+                var checkCanBeUsed = tileData.GetCustomData(Global.useKey);
+                if(checkCanBeUsed.AsBool())
+                {
+                    player.actualtilegrid.SetCell(getHere,0, new Vector2I(13, 3));		
+
+                }
+            }
+        }
+        DarknessControl.MakeAroundLight(player.darktilegrid, player.actualtilegrid ,findfrom, true);
+    }
 }
  

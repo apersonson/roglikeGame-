@@ -23,18 +23,17 @@ public partial class EnemyAdjust : Node2D
         {
             if(currentScenePath == "res://Maps/map_2.tscn")
             {
-                // 모두 공격력 20, 공격거리 2 할당
                 AddingEnemy(new Vector2I(28, -13), new Vector2(0.3f, 0.3f), "default", 70, 20, 2);
                 AddingEnemy(new Vector2I(49, -24), new Vector2(0.6f, 0.6f), "boss", 210, 20, 2);
             }
             else if(currentScenePath == "res://Maps/map_3.tscn")
             {
-                // 모두 공격력 20, 공격거리 2 할당
                 AddingEnemy(new Vector2I(14, -23), new Vector2(0.3f, 0.3f), "default", 70, 20, 2);
                 AddingEnemy(new Vector2I(18, -23), new Vector2(0.3f, 0.3f), "default", 70, 20, 2);
                 AddingEnemy(new Vector2I(120, -33), new Vector2(0.3f, 0.3f), "boss", 105, 20, 2);
                 AddingEnemy(new Vector2I(125, -33), new Vector2(0.3f, 0.3f), "default", 70, 20, 2);
                 AddingEnemy(new Vector2I(93, -25), new Vector2(0.3f, 0.3f), "boss", 105, 20, 2);
+                AddingEnemy(new Vector2I(158, -17), new Vector2(0.4f, 0.4f), "golem", 187, 33, 2);
             }
         }
         if(Global.levels == Levels.medium)

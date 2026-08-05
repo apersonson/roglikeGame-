@@ -8,6 +8,7 @@ public partial class Global : Node
 	public bool isChangingScene = false;
 	public bool isitfirstLoad = true;
 	public const string iswall = "iswall"; //
+    public const string useKey = "useKey";
 	public const string itemindex = "Item Index";//
 	public const string Playershp = "hp";
 	public const string sword = "sword";
@@ -17,6 +18,7 @@ public partial class Global : Node
     public const string shield = "shield";
     public const string potionS = "potionS";
     public const string potionL = "potionL";
+    public const string key = "key";
     public const string treasure = "treasure";
 	//the gray tile coodination for darktilegrid
 	public static Vector2I gray = new Vector2I(28, 1);

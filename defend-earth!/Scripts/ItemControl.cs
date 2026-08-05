@@ -11,6 +11,7 @@ public partial class ItemControl : Node2D
 	Vector2I potionS = new Vector2I(4,3);
 	Vector2I shield = new Vector2I(1,3);
 	Vector2I sword = new Vector2I(0,0);
+	Vector2I key = new Vector2I(5,8);
 
 
 	public override void _Ready()
@@ -29,6 +30,7 @@ public partial class ItemControl : Node2D
 			else if(currentScenePath == "res://Maps/map_2.tscn")
 			{
 				Addtile(new Vector2I(2, -19), sword);
+				Addtile(new Vector2I(62, -23), key);
 			}
 			else if(currentScenePath == "res://Maps/map_3.tscn")
 			{

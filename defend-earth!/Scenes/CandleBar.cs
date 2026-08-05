@@ -16,11 +16,9 @@ public partial class CandleBar : TextureProgressBar
 		player.TurnChanged += GetLow;
 		inventory.CandleFill += CandleFill;
 		MaxValue = 500;
-		if(Global.levels == Levels.easy)
-		{
-			
+		
 			Value = global.candlefire;
-		}
+		
 		
 	}
 	private void CandleFill()

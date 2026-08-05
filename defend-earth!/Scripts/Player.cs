@@ -74,7 +74,8 @@ public partial class Player : CharacterBody2D
 			hp = info.hp;
 			global.maxHP = info.hp;
 			power = info.power;
-					DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.StartPos, true);
+			DarknessControl.playerSight = 3;
+			DarknessControl.MakeAroundLight(darktilegrid, actualtilegrid ,info.StartPos, true);
 
 		} 
 		else

@@ -69,6 +69,11 @@ public partial class Inventory : TextureRect
 			dupedButton.ChangeTexture(80f, 48f, 16f, 16f);
 
 		}
+		else if(diff == Global.key)
+		{
+			dupedButton.ChangeTexture(81f, 128f, 14f, 16f);
+
+		}
 		else if(diff == Global.treasure)
 		{
 			dupedButton.ChangeTexture(114f, 128f, 12f, 16f);
