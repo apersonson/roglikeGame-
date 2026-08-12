@@ -8,12 +8,18 @@ public partial class Global : Node
 	public bool isChangingScene = false;
 	public bool isitfirstLoad = true;
 	public const string iswall = "iswall"; //
+    public const string useKey = "useKey";
 	public const string itemindex = "Item Index";//
 	public const string Playershp = "hp";
 	public const string sword = "sword";
 	public const string power = "power";
 	public const string isgotoanother = "isgotoanother";
     public const string candle = "candle";
+    public const string shield = "shield";
+    public const string potionS = "potionS";
+    public const string potionL = "potionL";
+    public const string key = "key";
+    public const string treasure = "treasure";
 	//the gray tile coodination for darktilegrid
 	public static Vector2I gray = new Vector2I(28, 1);
 	public static Vector2I black = new Vector2I(9, 1);
@@ -21,11 +27,13 @@ public partial class Global : Node
 	public int playerHP;
     public int maxHP = 100;
 	public int playerPower;
+    public int playerShield = 0;
 	public int playerSight = 3;
 	public string playerAnime = "default";
     public int playerattackDistance = 1;
     public int candlefire = 0;
     public int MapN = 1;
+    public int treasures = 0;
 
     public List<string> infoOfitems = new List<string>();
     public int turn = 0;
@@ -44,14 +52,15 @@ public partial class Global : Node
     playerHP = 0;
     maxHP = 100;             
     playerPower = 0;          
+    playerShield = 0;
     playerSight = 3;          
     playerAnime = "default";
     playerattackDistance = 1;
     candlefire = 0;
     turn = 0;
     MapN = 1;
-
-    // 리스트는 안에 내용물 다 비우고 새로 시작하도록 깔끔하게 밀어버립니다.
+    treasures = 0;
+    //clear the list
     infoOfitems.Clear(); 
 
     }
@@ -101,6 +110,6 @@ public void DeferredGotoScene(string path)
 [Flags]
 public enum Levels{
     easy = 0,
-    notThatEasy = 1,
+    medium = 1,
     LetsGo = 2,
 }
