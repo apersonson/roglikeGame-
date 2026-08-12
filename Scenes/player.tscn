@@ -6,9 +6,13 @@
 [ext_resource type="Script" uid="uid://q2xjrf6x8375" path="res://Scripts/PlayerInfoChanger.cs" id="4_vgqql"]
 [ext_resource type="Script" uid="uid://dopulcpd22yfd" path="res://Scenes/AttackControl.cs" id="5_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="6_3smsa"]
+[ext_resource type="Script" uid="uid://bax45j0e6a0kb" path="res://Scripts/PSoundControl.cs" id="6_gymyn"]
 [ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="7_8erm5"]
 [ext_resource type="Script" uid="uid://cmj5ig8fw3myy" path="res://Scenes/CandleBar.cs" id="7_f1ek2"]
 [ext_resource type="Script" uid="uid://b5qf6d2uxjgf2" path="res://Scripts/HpBar.cs" id="8_8erm5"]
+[ext_resource type="AudioStream" uid="uid://di0412aewjin2" path="res://sound/620334__marb7e__footsteps_leather_wood_walk04.wav" id="10_tx1dd"]
+[ext_resource type="AudioStream" uid="uid://dgtrwgrsnyqym" path="res://sound/punch.wav" id="12_ukyrk"]
+[ext_resource type="AudioStream" uid="uid://ct1ac2cnn04y8" path="res://sound/sword.wav" id="13_7dp3o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -146,6 +150,9 @@ script = ExtResource("4_vgqql")
 [node name="AttackControl" type="Node2D" parent="." unique_id=657955889]
 script = ExtResource("5_fkybt")
 
+[node name="PSoundControl" type="Node2D" parent="." unique_id=545760444]
+script = ExtResource("6_gymyn")
+
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=127289159]
 z_index = 1
 offset_left = -97.0
@@ -165,3 +172,12 @@ offset_bottom = -77.0
 nine_patch_stretch = true
 texture_progress = SubResource("AtlasTexture_h4iuc")
 script = ExtResource("7_f1ek2")
+
+[node name="walksound" type="AudioStreamPlayer2D" parent="." unique_id=1415969261]
+stream = ExtResource("10_tx1dd")
+
+[node name="punchsound" type="AudioStreamPlayer2D" parent="." unique_id=944274495]
+stream = ExtResource("12_ukyrk")
+
+[node name="swordsound" type="AudioStreamPlayer2D" parent="." unique_id=236145025]
+stream = ExtResource("13_7dp3o")

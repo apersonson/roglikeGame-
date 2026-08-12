@@ -5,8 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://dd4cd1wqinw4" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_White/Skeleton_With_VFX/Skeleton_01_White_Die.png" id="2_7edl6"]
 [ext_resource type="Texture2D" uid="uid://bjedv6qku4ddb" path="res://assets/Skeletons_Free_Pack/Skeleton_Sword/Skeleton_Yellow/Skeleton_With_VFX/Skeleton_01_Yellow_Idle.png" id="2_t64df"]
 [ext_resource type="Texture2D" uid="uid://bpo7xemlkudq1" path="res://assets/tilebgw.png" id="4_6m4fc"]
+[ext_resource type="Texture2D" uid="uid://b108lv5ujhu30" path="res://assets/Golem_1_idle.png" id="5_a42u5"]
 [ext_resource type="Texture2D" uid="uid://jdje634u4ure" path="res://assets/red.png" id="5_t64df"]
+[ext_resource type="Texture2D" uid="uid://cbd8xxbgxl3f6" path="res://assets/Golem_1_attack.png" id="6_2prba"]
 [ext_resource type="Script" uid="uid://545n7ckd0i7n" path="res://Scripts/EnemyskelHPbar.cs" id="6_a42u5"]
+[ext_resource type="AudioStream" uid="uid://rrr01lnqd22b" path="res://sound/enemyattack.wav" id="10_833tx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5lv60"]
 atlas = ExtResource("2_t64df")
@@ -124,6 +127,82 @@ region = Rect2(96, 0, 96, 64)
 atlas = ExtResource("2_7edl6")
 region = Rect2(0, 0, 96, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dgu7"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(0, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhs1i"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(90, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sc25"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(180, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r1in"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(270, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s53h"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(360, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alq2o"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(450, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1rk4"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(540, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0d40"]
+atlas = ExtResource("5_a42u5")
+region = Rect2(630, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs22s"]
+atlas = ExtResource("6_2prba")
+region = Rect2(0, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1k4i"]
+atlas = ExtResource("6_2prba")
+region = Rect2(90, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh40b"]
+atlas = ExtResource("6_2prba")
+region = Rect2(180, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73sfv"]
+atlas = ExtResource("6_2prba")
+region = Rect2(270, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx6ep"]
+atlas = ExtResource("6_2prba")
+region = Rect2(360, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1qhg"]
+atlas = ExtResource("6_2prba")
+region = Rect2(450, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvq1r"]
+atlas = ExtResource("6_2prba")
+region = Rect2(540, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvhdd"]
+atlas = ExtResource("6_2prba")
+region = Rect2(630, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywjv3"]
+atlas = ExtResource("6_2prba")
+region = Rect2(720, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u1u1"]
+atlas = ExtResource("6_2prba")
+region = Rect2(810, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34w7b"]
+atlas = ExtResource("6_2prba")
+region = Rect2(900, 0, 90, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_26e3v"]
 animations = [{
 "frames": [{
@@ -227,6 +306,73 @@ animations = [{
 "loop": false,
 "name": &"die",
 "speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dgu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhs1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sc25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r1in")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6s53h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alq2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1rk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0d40")
+}],
+"loop": true,
+"name": &"golem",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs22s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1k4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh40b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73sfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx6ep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1qhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvq1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvhdd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywjv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u1u1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34w7b")
+}],
+"loop": true,
+"name": &"magicgolem",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dbhsx"]
@@ -245,10 +391,11 @@ region = Rect2(66, 15, 24, 5)
 script = ExtResource("1_7edl6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1756837393]
-position = Vector2(0, -25)
+position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_26e3v")
+animation = &"magicgolem"
 autoplay = "default"
-frame_progress = 0.83170915
+frame_progress = 0.82667357
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981845160]
 position = Vector2(-3, -15)
@@ -263,3 +410,6 @@ nine_patch_stretch = true
 texture_under = SubResource("AtlasTexture_26e3v")
 texture_progress = SubResource("AtlasTexture_dbhsx")
 script = ExtResource("6_a42u5")
+
+[node name="attack" type="AudioStreamPlayer2D" parent="." unique_id=410406150]
+stream = ExtResource("10_833tx")

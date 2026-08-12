@@ -22,6 +22,14 @@ public partial class AttackControl : Node2D
         if(@event.IsActionPressed("attack"))
 		{
 			EmitSignal(SignalName.Attack, player.power, player.GlobalPosition);
+			if(player.MyAnime.Animation == "default" || player.MyAnime.Animation == "punchAttack")
+			{
+				player.EmitSignal(Player.SignalName.Sound, (int)SoundKindOf.attackpunch);
+			}
+			else if(player.MyAnime.Animation == "sword" || player.MyAnime.Animation == "swordAttack")
+			{
+				player.EmitSignal(Player.SignalName.Sound, (int)SoundKindOf.attacksword);
+			}
 		}
     }
 }

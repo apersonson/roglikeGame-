@@ -11,6 +11,8 @@ public partial class Inventory : TextureRect
     public delegate void HandUseEventHandler();//used in buttoncell
 	[Signal]
 	public delegate void CandleFillEventHandler();//used in buttoncell
+	[Signal]
+    public delegate void AlertEventHandler(string text);//used in buttoncell
 	private Global global;
 	Player player;
 	GridContainer gridContainer;
@@ -51,6 +53,31 @@ public partial class Inventory : TextureRect
 		else if(diff == Global.sword)
 		{
 			dupedButton.ChangeTexture(0f, 0f, 16f, 15f);
+		}
+		else if(diff == Global.shield)
+		{
+			dupedButton.ChangeTexture(17f, 48f, 14f, 16f);
+
+		}
+		else if(diff == Global.potionS)
+		{
+			dupedButton.ChangeTexture(64f, 48f, 16f, 16f);
+
+		}
+		else if(diff == Global.potionL)
+		{
+			dupedButton.ChangeTexture(80f, 48f, 16f, 16f);
+
+		}
+		else if(diff == Global.key)
+		{
+			dupedButton.ChangeTexture(81f, 128f, 14f, 16f);
+
+		}
+		else if(diff == Global.treasure)
+		{
+			dupedButton.ChangeTexture(114f, 128f, 12f, 16f);
+
 		}
 		dupedButton.Visible = true;
 	}

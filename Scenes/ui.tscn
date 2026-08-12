@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dwpu86oqdhle2" path="res://Scenes/ButtonCell.cs" id="5_m78vo"]
 [ext_resource type="Texture2D" uid="uid://dv3ov108n40l7" path="res://icon.svg" id="6_smcll"]
 [ext_resource type="Script" uid="uid://8cf6stu1yp22" path="res://Scripts/InventoryONOFFButton.cs" id="7_smcll"]
+[ext_resource type="Script" uid="uid://csrclkqcag3ur" path="res://Scripts/Alert.cs" id="8_ryf15"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7pk6"]
 atlas = ExtResource("2_nf4gj")
@@ -14,11 +15,30 @@ region = Rect2(28, 0, 75, 75)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m78vo"]
 atlas = ExtResource("3_2246s")
-region = Rect2(0, 0, 16, 15)
+region = Rect2(81, 128, 14, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nf4gj"]
 atlas = ExtResource("2_nf4gj")
 region = Rect2(34, 5, 13, 14)
+
+[sub_resource type="FontFile" id="FontFile_smcll"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
 
 [node name="UI" type="Control" unique_id=240968129]
 layout_mode = 3
@@ -32,9 +52,9 @@ script = ExtResource("1_jxero")
 
 [node name="info" type="Label" parent="." unique_id=1610522136]
 layout_mode = 0
-offset_right = 648.0
-offset_bottom = 83.0
-theme_override_font_sizes/font_size = 25
+offset_right = 640.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 18
 text = "Player's hp:{player.hp} Player's power:{player.power}
 turn:{global.turn}"
 
@@ -82,3 +102,16 @@ texture_pressed = SubResource("AtlasTexture_nf4gj")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("5_m78vo")
+
+[node name="alert" type="Label" parent="." unique_id=1402244415]
+visible = false
+layout_mode = 0
+offset_top = 276.0139
+offset_right = 650.38904
+offset_bottom = 405.48947
+theme_override_colors/font_color = Color(0.81960785, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("FontFile_smcll")
+text = "something"
+uppercase = true
+script = ExtResource("8_ryf15")
